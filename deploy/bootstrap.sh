@@ -3,11 +3,22 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! command -v docker >/dev/null 2>&1; then
-  echo "未检测到 Docker，正在安装（需要 sudo）..."
-  curl -fsSL https://get.docker.com | sh
+  echo "未检测到 Docker，正在安装..."
+  if [ "$(id -u)" -eq 0 ]; then
+    curl -fsSL https://get.docker.com | sh
+  else
+    curl -fsSL https://get.docker.com | sudo sh
+    sudo usermod -aG docker "$USER" || true
+  fi
 fi
 
-if ! docker compose version >/dev/null 2>&1; then
+if [ "$(id -u)" -eq 0 ] || docker info >/dev/null 2>&1; then
+  DOCKER="docker"
+else
+  DOCKER="sudo docker"
+fi
+
+if ! $DOCKER compose version >/dev/null 2>&1; then
   echo "需要 Docker Compose v2，请先安装 Docker Compose 插件。"
   exit 1
 fi

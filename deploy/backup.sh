@@ -13,7 +13,13 @@ if [ -z "$url" ]; then
   exit 1
 fi
 
+if [ "$(id -u)" -eq 0 ] || docker info >/dev/null 2>&1; then
+  DOCKER="docker"
+else
+  DOCKER="sudo docker"
+fi
+
 mkdir -p backups
 file="backups/undercover-$(date +%Y%m%d-%H%M%S).sql.gz"
-docker run --rm -e PGURL="$url" postgres:16-alpine sh -c 'pg_dump "$PGURL" | gzip -9' > "$file"
+$DOCKER run --rm -e PGURL="$url" postgres:16-alpine sh -c 'pg_dump "$PGURL" | gzip -9' > "$file"
 echo "备份完成：$file"
