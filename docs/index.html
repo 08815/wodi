@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谁是卧底 · 本地同屏</title>
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="web/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="web/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/style.css">
+  <link rel="stylesheet" href="web/theme.css">
+  <link rel="stylesheet" href="web/components.css">
+  <link rel="stylesheet" href="web/animations.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand-lockup" href="./" aria-label="谁是卧底首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/><path d="M8 11h6M11 8v6"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">谁是卧底</span>
+          <span class="brand-sub">Midnight Files · Local</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="./" class="is-active">本地同屏</a>
+        <a href="https://github.com/08815/wodi" target="_blank" rel="noopener">源码</a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗主题" title="切换主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-sound-toggle aria-label="开关音效" title="音效">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="screen-start" class="screen">
+      <div class="hero">
+        <span class="eyebrow">Midnight Files · 007</span>
+        <h1 class="hero-title">找出藏在人群里的<span class="accent">卧底</span></h1>
+        <p class="hero-sub">同一份档案，两种说法。轮流描述、匿名投票，谁先露出破绽？</p>
+      </div>
+      <div class="start-grid">
+        <div class="panel case-file">
+          <div class="file-tab">对局设置</div>
+          <p class="eyebrow">今晚的嫌疑人们，请就位</p>
+          <h2>选择玩家人数</h2>
+          <div id="count-picker" class="count-picker" role="group" aria-label="选择玩家人数"></div>
+          <p id="count-hint" class="hint">支持 3 至 8 人，其中隐藏着 1 名卧底。</p>
+          <div id="name-editor" class="name-editor" aria-label="玩家昵称"></div>
+          <p class="hint">昵称仅用于本局显示，可留空使用默认名。</p>
+          <button id="start-btn" class="btn btn-primary" type="button">开始游戏</button>
+        </div>
+        <aside class="panel briefing">
+          <div class="file-tab alt">玩法说明</div>
+          <ol class="steps">
+            <li><strong>私密看词</strong><span>逐个传递设备，确认周围无人后再查看。</span></li>
+            <li><strong>轮流描述</strong><span>用一句话形容你的词，不能直接说出它。</span></li>
+            <li><strong>匿名投票</strong><span>所有人投完后才公布票数，最高票出局。</span></li>
+            <li><strong>找出卧底</strong><span>卧底出局则平民胜；只剩两人且卧底还在，卧底胜。</span></li>
+          </ol>
+          <p class="note">平票时会先让平票者重投一次；仍然平票，就从平票者中随机淘汰一人。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-reveal" class="screen" hidden>
+      <div class="status-strip"><span>第一阶段 · 私密发词</span><span id="reveal-progress">1 / 3</span></div>
+      <div id="reveal-handoff" class="handoff">
+        <div class="seal" aria-hidden="true">密</div>
+        <p class="eyebrow">身份交接</p>
+        <h2>请把设备交给 <span id="reveal-name">玩家 1</span></h2>
+        <p>确认其他人看不到屏幕后，再拆开你的身份词。</p>
+        <button id="reveal-open-btn" class="btn btn-primary" type="button">查看我的词</button>
+      </div>
+      <div id="reveal-card" class="word-card-wrap" hidden>
+        <div id="reveal-flip" class="word-card privacy-card" role="button" tabindex="0" aria-label="点击揭晓你的身份词">
+          <div class="privacy-cover">
+            <span class="seal-mark">密</span>
+            <span class="cover-hint">点击揭晓身份词</span>
+          </div>
+          <span class="card-label">你的身份词</span>
+          <strong id="reveal-word">？？</strong>
+          <span class="card-tip">不要说出这个词，也不要让其他人看到</span>
+        </div>
+        <button id="reveal-next-btn" class="btn btn-primary" type="button" hidden>记住了 · 交给下一位</button>
+      </div>
+    </section>
+
+    <section id="screen-describe" class="screen" hidden>
+      <div class="status-strip">
+        <span>第 <b id="describe-round">1</b> 轮 · 描述阶段</span>
+        <span>存活 <b id="describe-alive">3</b> 人</span>
+      </div>
+      <h2 class="screen-title">描述你的词，但别太直白</h2>
+      <div id="alive-strip" class="alive-strip" aria-label="存活玩家"></div>
+      <div class="describe-layout">
+        <div class="panel turn-panel">
+          <p class="eyebrow">当前发言</p>
+          <div id="describe-player" class="turn-name">玩家 1</div>
+          <form id="describe-form">
+            <label for="describe-input">输入一句描述，不能包含你拿到的词</label>
+            <textarea id="describe-input" rows="3" maxlength="80" placeholder="例如：夏天喝它最爽，但别说出名字……"></textarea>
+            <p id="describe-error" class="field-error" role="alert"></p>
+            <button class="btn btn-primary" type="submit">提交描述</button>
+          </form>
+        </div>
+        <div class="panel log-panel">
+          <div class="file-tab alt">发言记录</div>
+          <ol id="describe-log" class="describe-log"></ol>
+          <p id="describe-empty" class="empty-hint">还没有人发言。</p>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="to-vote-btn" class="btn btn-primary" type="button" hidden>全部描述完毕 · 开始投票</button>
+      </div>
+    </section>
+
+    <section id="screen-vote" class="screen" hidden>
+      <div class="status-strip"><span>第 <b id="vote-round">1</b> 轮 · 投票阶段</span><span id="vote-progress"></span></div>
+      <div id="vote-handoff" class="handoff">
+        <div class="seal" aria-hidden="true">票</div>
+        <p class="eyebrow">匿名投票</p>
+        <h2>请把设备交给 <span id="vote-name">玩家 1</span></h2>
+        <p>选择你最怀疑的人。全部投完后才会公布票数。</p>
+        <button id="vote-open-btn" class="btn btn-primary" type="button">开始投票</button>
+      </div>
+      <div id="vote-ballot" class="vote-ballot" hidden>
+        <p class="eyebrow">投票人：<span id="vote-voter">玩家 1</span></p>
+        <h2>你怀疑谁是卧底？</h2>
+        <div id="vote-options" class="vote-options"></div>
+        <p id="vote-error" class="field-error" role="alert"></p>
+      </div>
+      <div id="vote-result" class="vote-result" hidden>
+        <p class="eyebrow">票数统计</p>
+        <h2 id="vote-result-title">投票结果</h2>
+        <div id="vote-tally-list" class="tally-list"></div>
+        <p id="vote-result-note" class="result-note"></p>
+        <button id="vote-continue-btn" class="btn btn-primary" type="button">公布出局结果</button>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <div id="eliminated-panel" class="panel eliminated-panel">
+        <span class="stamp">出局</span>
+        <p class="eyebrow">本轮出局</p>
+        <h2 id="result-name">玩家 1 被淘汰</h2>
+        <p id="result-role" class="role-line">身份：平民</p>
+        <p class="word-line">ta 拿到的词是 <strong id="result-word">？？</strong></p>
+      </div>
+      <div id="winner-panel" class="winner-panel" hidden>
+        <p class="eyebrow">本局结束</p>
+        <h2 id="winner-title">平民胜利</h2>
+        <p id="winner-desc" class="winner-desc"></p>
+        <div class="word-pair">
+          <div><span>平民词</span><strong id="civilian-word">？？</strong></div>
+          <div><span>卧底词</span><strong id="undercover-word">？？</strong></div>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="result-continue-btn" class="btn btn-primary" type="button">继续下一轮</button>
+        <button id="result-restart-btn" class="btn btn-primary" type="button" hidden>再来一局</button>
+      </div>
+    </section>
+
+    <button id="exit-btn" class="game-exit" type="button" hidden>退出本局</button>
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+    <footer class="footer">本地同屏版 · 永久在线 · 在线联机需服务器部署</footer>
+  </main>
+  <script src="web/words.js"></script>
+  <script src="web/identity.js"></script>
+  <script src="web/effects.js"></script>
+  <script src="web/ui.js"></script>
+  <script src="web/local-setup.js"></script>
+  <script src="web/game.js"></script>
+  <script src="web/local-vote.js"></script>
+</body>
+</html>
