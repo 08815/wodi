@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谁是卧底 · 个人中心</title>
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/web/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/style.css">
+  <link rel="stylesheet" href="web/online.css">
+  <link rel="stylesheet" href="web/theme.css">
+  <link rel="stylesheet" href="web/components.css">
+  <link rel="stylesheet" href="web/animations.css">
+</head>
+<body>
+  <main class="shell online-shell">
+    <header class="masthead">
+      <a class="brand-lockup" href="/" aria-label="谁是卧底首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/><path d="M8 11h6M11 8v6"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">谁是卧底</span>
+          <span class="brand-sub">Midnight Files · Profile</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="/">本地同屏</a>
+        <a href="/online">在线联机</a>
+        <a href="/profile" class="is-active">个人中心</a>
+      </nav>
+      <div class="masthead-tools">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换明暗主题" title="切换主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-sound-toggle aria-label="开关音效" title="音效">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="profile-loading">
+      <div class="panel loading-panel">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line" style="width: 72%"></div>
+        <div class="skeleton skeleton-block"></div>
+      </div>
+    </section>
+
+    <section id="profile-guest" hidden>
+      <div class="panel guest-panel">
+        <div class="file-tab">未登录</div>
+        <p class="eyebrow">访客档案</p>
+        <h2>登录后查看战绩</h2>
+        <p class="hint">游客可以正常联机游戏，但只有注册账号才会保存对局记录。</p>
+        <a class="btn btn-primary" href="/online">前往登录 / 注册</a>
+      </div>
+    </section>
+
+    <section id="profile-content" hidden>
+      <div class="profile-grid">
+        <div class="panel profile-card">
+          <div class="file-tab">账号</div>
+          <div class="profile-head">
+            <span id="profile-avatar" class="avatar avatar-lg" aria-hidden="true">?</span>
+            <div>
+              <p class="eyebrow">当前身份</p>
+              <h2 id="profile-name">玩家</h2>
+            </div>
+          </div>
+          <p id="profile-username" class="profile-username">@player</p>
+          <p id="profile-joined" class="hint"></p>
+          <form id="rename-form" class="rename-form">
+            <label for="rename-input">修改游戏昵称</label>
+            <div class="join-row">
+              <input id="rename-input" maxlength="12" placeholder="新的昵称">
+              <button class="btn btn-ghost" type="submit">保存</button>
+            </div>
+            <p id="rename-error" class="field-error" role="alert"></p>
+          </form>
+          <div class="inline-actions">
+            <a class="btn btn-ghost" href="/online">返回联机大厅</a>
+            <button id="profile-logout" class="btn btn-ghost" type="button">退出登录</button>
+          </div>
+        </div>
+        <div class="panel stats-panel">
+          <div class="file-tab alt">战绩统计</div>
+          <div class="rank-ring" id="rank-ring" role="img" aria-label="综合胜率">
+            <strong id="rank-value">0%</strong>
+            <span>综合胜率</span>
+          </div>
+          <div class="stat-total">
+            <div><span>总场次</span><strong id="stat-games">0</strong></div>
+            <div><span>胜场</span><strong id="stat-wins">0</strong></div>
+            <div><span>胜率</span><strong id="stat-winrate">0%</strong></div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-block">
+              <span>平民</span>
+              <strong id="stat-civilian">0 场 / 0 胜</strong>
+              <em id="stat-civilian-rate">胜率 0%</em>
+            </div>
+            <div class="stat-block undercover">
+              <span>卧底</span>
+              <strong id="stat-undercover">0 场 / 0 胜</strong>
+              <em id="stat-undercover-rate">胜率 0%</em>
+            </div>
+          </div>
+          <div class="meter">
+            <div class="meter-row">
+              <span>平民胜率</span>
+              <span class="meter-track"><span class="meter-fill civilian" id="meter-civilian"></span></span>
+              <b id="meter-civilian-value">0%</b>
+            </div>
+            <div class="meter-row">
+              <span>卧底胜率</span>
+              <span class="meter-track"><span class="meter-fill undercover" id="meter-undercover"></span></span>
+              <b id="meter-undercover-value">0%</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel history-panel">
+        <div class="file-tab">最近对局</div>
+        <p class="eyebrow">近期胜负趋势 · 左旧右新</p>
+        <div id="history-trend" class="trend"></div>
+        <div id="history-list" class="history-list"></div>
+        <p id="history-empty" class="empty-hint" hidden>还没有对局记录，去在线模式开一局吧。</p>
+      </div>
+    </section>
+
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <footer class="footer">个人中心 · 战绩仅记录注册账号参与的已完成对局</footer>
+  </main>
+  <script src="web/online-net.js"></script>
+  <script src="web/identity.js"></script>
+  <script src="web/effects.js"></script>
+  <script src="web/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "谁是卧底 · 午夜档案",
+  "short_name": "谁是卧底",
+  "description": "同屏与在线联机的谁是卧底游戏",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "icons": [
+    {
+      "src": "/web/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
