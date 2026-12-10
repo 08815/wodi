@@ -13,6 +13,13 @@ function readSeconds(name, fallback) {
 
 const isProduction = process.env.NODE_ENV === "production";
 
+const renderHost = process.env.RENDER_EXTERNAL_HOSTNAME;
+const appOrigin = (
+  process.env.APP_ORIGIN ||
+  process.env.RENDER_EXTERNAL_URL ||
+  (renderHost ? "https://" + renderHost : "")
+).replace(/\/$/, "");
+
 const timers = {
   reveal: readSeconds("REVEAL_SECONDS", 60) * 1000,
   describe: readSeconds("DESCRIBE_SECONDS", 60) * 1000,
@@ -31,7 +38,7 @@ module.exports = {
   isProduction,
   databaseUrl: process.env.DATABASE_URL || "",
   databaseSsl: process.env.DATABASE_SSL === "true",
-  appOrigin: (process.env.APP_ORIGIN || "").replace(/\/$/, ""),
+  appOrigin,
   cookieName: "undercover_sid",
   sessionDays: 30,
   minPlayers: 3,

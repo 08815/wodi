@@ -6,6 +6,21 @@
 
 ---
 
+## 方案 B（最省事）：Render 一键部署
+
+不想折腾服务器时，用 Render 免费托管（自动 HTTPS + 长期子域名 `*.onrender.com`）：
+
+1. 用 GitHub 登录 https://render.com 。
+2. 在 Neon 建免费数据库，复制连接串（见第 2 节）。
+3. Render Dashboard → **New → Blueprint** → 选择仓库 `08815/wodi`。
+4. 按提示填入 `DATABASE_URL`（Neon 连接串），点击 **Apply**。
+5. 等待部署完成，得到 `https://wodi-xxxx.onrender.com`，即长期链接。
+
+> 免费实例约 15 分钟无访问会休眠，首次访问需等待 30–60 秒冷启动。可用免费监控（如 UptimeRobot）每 5 分钟访问 `/healthz` 保持常醒。
+> 进行中的对局在休眠/重启时会中断；已完成战绩保存在 Neon，不会丢失。
+
+---
+
 ## 0. 前置准备
 
 | 需要 | 用途 | 费用 |
